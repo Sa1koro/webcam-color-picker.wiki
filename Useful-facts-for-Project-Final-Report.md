@@ -6,6 +6,7 @@
 - **Research-Creation Challenges:**
   - Seamless integration of real-world color extraction with Unity3D gameplay mechanics.
   - Development of efficient real-time image processing algorithms.
+  - Implementation of a unique player-to-device pairing system using UUIDs and QR codes to prevent conflicts when multiple game instances run simultaneously.
   - Robust and secure communication protocols between web and Unity3D.
 
 - **Domain of Research-Creation:**
@@ -28,6 +29,7 @@
 - **Technical Considerations:**
   - **Frontend Technologies:** `ReactJS` for responsive and interactive user interfaces.
   - **Backend Technologies:** `NextJS` for API handling, `MongoDB` for color and game-room data management.
+  - **UUID and QR Codes:** Unique UUID generation for each game instance, concatenated into URLs and encoded into QR codes, facilitating accurate player-to-device pairing.
   - **Networking Protocol:** Transitioned from HTTP polling to `websocket`-based communication for enhanced real-time responsiveness and reduced latency, avoiding potential firewall issues.
 
 - **System Architecture Diagram:**
@@ -81,9 +83,9 @@ The evaluation strategy for the Webcam ColorPicker project involved multiple ite
 Initial evaluations revealed several usability concerns, particularly around camera compatibility across devices and latency issues arising from HTTP polling methods. Feedback indicated a need for smoother integration with gameplay mechanics and reduced latency to maintain immersion. Users also suggested improvements to the accuracy and reliability of color extraction under varying lighting conditions.
 
 ### Development Process and Iterative Cycles
-Throughout the duration of the course, our project underwent multiple iterative development cycles. In early iterations, the primary focus was establishing a basic prototype capable of extracting colors from webcam images using HTTP polling. User testing in this phase highlighted significant latency issues and frequent firewall-triggered request blocking, necessitating a design pivot towards WebSocket communication.
+Throughout the duration of the course, our project underwent multiple iterative development cycles. Early iterations focused on resolving player-to-device pairing issues using UUID-generated URLs and QR codes, successfully mitigating conflicts from multiple game instances. However, subsequent user testing identified significant latency and firewall issues associated with HTTP polling.
 
-Following this pivot, subsequent iterations improved real-time responsiveness significantly, as verified by user testing and technical benchmarks. Users reported enhanced engagement and smoother interactions post-WebSocket implementation. Another notable pivot involved refining the color summarization algorithm after initial user feedback indicated inaccuracies under certain lighting conditions. Adjustments were made using insights from Krzywinski’s color summarization methodologies to optimize color clustering and extraction accuracy.
+Responding to this feedback, a critical pivot was made toward implementing WebSocket communication. This shift dramatically enhanced real-time responsiveness, validated by subsequent user testing and technical performance metrics. Additionally, iterative enhancements to the color summarization algorithm were informed by feedback indicating initial inaccuracies under diverse lighting scenarios, guided by Krzywinski’s methodologies.
 
-Each iterative cycle was informed by a combination of user feedback and relevant theoretical frameworks, such as Norman's principles of interaction design, guiding UX/UI improvements, and performance optimization. By systematically employing user evaluation feedback, the final design evolved to robustly meet the project's initial creative goal—integrating real-world color dynamics effectively into interactive gameplay.
+Each iterative cycle was driven by user evaluation feedback and informed by theoretical frameworks, such as Norman's principles of interaction design, leading to consistent UX/UI improvements and optimized performance. The iterative development resulted in robust, engaging gameplay effectively integrating real-world color dynamics.
 
