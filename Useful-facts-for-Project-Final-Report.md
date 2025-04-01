@@ -59,8 +59,8 @@ sequenceDiagram
   M -->> N: Confirmation of Match
   Note over N, M: Accurate Player-to-Device Pairing
 
-  G ->> N: Establishes WebSocket Connection
-  N -->> G: WebSocket Connection Established
+  N ->> G: Establishes WebSocket Connection
+  G -->> N: WebSocket Connection Established
   Note over W, P: Webcam Input
 
   loop Gameplay: Capture real world colours to solve puzzles
