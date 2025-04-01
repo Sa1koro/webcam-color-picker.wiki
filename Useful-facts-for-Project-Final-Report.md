@@ -42,39 +42,47 @@ sequenceDiagram
   participant N as WebSocket Server
   participant W as Browser Webpage
   end
-
-  participant P as Player's Webcam Device
+  
+  
   Note over G: Game Scene Initialized
   G ->> G: Request to Generate UUID
   G ->> G: Concatenate UUID to Create Unique URL
   G ->> G: Encode Unique URL into QR Code
+  
+  create participant P as Player's Webcam Device
   G -->> P: Display QR Code
-  P ->> W: Player Scans QR Code
   
   Note over W: ReactJS Frontend
+  P ->> W: Player Scans QR Code
+  
+  Note over N: NextJS Backend
   W ->> N: Sends Processed UUID
 
-  Note over N: NextJS Backend
+  
   N ->> M: Match UUID in Key-Value Store
   M -->> N: Confirmation of Match
   Note over N, M: Accurate Player-to-Device Pairing
 
+  
   N ->> G: Establishes WebSocket Connection
   G -->> N: WebSocket Connection Established
   Note over W, P: Webcam Input
+  
 
   loop Gameplay: Capture real world colours to solve puzzles
   P ->> W: Captures Video Stream
   create participant CS as Color Summarizer Algorithm
   W ->> CS: Sends Frame Data
   CS -->> W: Returns Color Summary
-  W ->> N: Sends Data (Color Summary)
-  N ->> M: Stores/Retrieves Data
-  M -->> N: Data Response
-  N -->> G: Sends Data (via WebSocket)
-  G -->> N: Acknowledgment/Updates (if any)
+  P ->> W: Player Pick up a COLOUR
+  W ->> N: Sends color data
+  N ->> M: Stores/Retrieves COLOUR Data
+  M -->> N: COLOUR Data Response
+  loop WebSocket Query
+  N ->> G: Sends COLOUR Data (via WebSocket)
+  G -->> N: Updates (if any changes)
   end
-  
+  end
   
 ```
 
