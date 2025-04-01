@@ -32,26 +32,50 @@
   - **UUID and QR Codes:** Unique UUID generation for each game instance, concatenated into URLs and encoded into QR codes, facilitating accurate player-to-device pairing.
   - **Networking Protocol:** Transitioned from HTTP polling to `websocket`-based communication for enhanced real-time responsiveness and reduced latency, avoiding potential firewall issues.
 
-- **System Architecture Diagram:**
+- **System Architecture and Gameplay Flow Diagram:**
 ```mermaid
 sequenceDiagram
-  participant A as Webcam Input
-  participant B as ReactJS Frontend
-  participant C as Color Summarizer Algorithm
-  participant D as NextJS Backend API & WebSocket Server
-  participant E as MongoDB Storage
-  participant G as Unity3D Game
+  participant M as MongoDB
+  participant G as Unity3D Game: Chromatic Ruins
 
-  A ->> B: Captures Video Stream
-  B ->> C: Sends Frame Data
-  C -->> B: Returns Color Summary
-  B ->> D: Sends Data (e.g., Color Summary)
-  D ->> E: Stores/Retrieves Data
-  E -->> D: Data Response
-  D -->> G: Sends Data (e.g., via WebSocket)
-  G -->> D: Acknowledgment/Updates (if any)
-  B -->> D: Establishes WebSocket Connection
-  D -->> B: WebSocket Connection Established
+  box rgba(33,96,99,0.2) ColorPicker WebApp
+  participant N as WebSocket Server
+  participant W as Browser Webpage
+  end
+
+  participant P as Player's Webcam Device
+  Note over G: Game Scene Initialized
+  G ->> G: Request to Generate UUID
+  G ->> G: Concatenate UUID to Create Unique URL
+  G ->> G: Encode Unique URL into QR Code
+  G -->> P: Display QR Code
+  P ->> W: Player Scans QR Code
+  
+  Note over W: ReactJS Frontend
+  W ->> N: Sends Processed UUID
+
+  Note over N: NextJS Backend
+  N ->> M: Match UUID in Key-Value Store
+  M -->> N: Confirmation of Match
+  Note over N, M: Accurate Player-to-Device Pairing
+
+  G ->> N: Establishes WebSocket Connection
+  N -->> G: WebSocket Connection Established
+  Note over W, P: Webcam Input
+
+  loop Gameplay: Capture real world colours to solve puzzles
+  P ->> W: Captures Video Stream
+  create participant CS as Color Summarizer Algorithm
+  W ->> CS: Sends Frame Data
+  CS -->> W: Returns Color Summary
+  W ->> N: Sends Data (Color Summary)
+  N ->> M: Stores/Retrieves Data
+  M -->> N: Data Response
+  N -->> G: Sends Data (via WebSocket)
+  G -->> N: Acknowledgment/Updates (if any)
+  end
+  
+  
 ```
 
 
@@ -59,18 +83,6 @@ sequenceDiagram
   - Real-time feedback via central rectangle crosshair for precise color selection.
   - User-friendly camera switching and robust error handling for diverse device compatibility.
   - Seamless integration of color selection into gameplay, reinforcing immersion and player engagement.
-
-- **Gameplay flow:**
-```mermaid
-flowchart LR
-    A[Game Initialized] -- UUID --> B[URL]
-    B -- Generate --> C[QR Code]
-    C -- Scan --> D[Color Picker Webapp]
-    D -- Capture --> E[Photo]
-    E -- Extract --> F[Colors]
-    F -- Pick to Send --> G[ Game on PC]
-    G -- Apply to Solve --> H[Puzzle]
-```
 
 ---
 
