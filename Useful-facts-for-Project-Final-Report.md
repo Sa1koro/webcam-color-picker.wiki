@@ -1,6 +1,6 @@
 ## Introduction/Overview
 - **Project Overview:**
-  - Developed Webcam ColorPicker, a tool designed to integrate real-world color data into the gameplay of "Chromatic Ruins" by capturing colors through a webcam.
+  - Developed Webcam ColorPicker, a tool designed to integrate real-world color data into the gameplay of **"Chromatic Ruins"** by capturing colors through a webcam.
   - The tool enhances player immersion by enabling real-time interactions between the digital game environment and physical surroundings.
 
 - **Research-Creation Challenges:**
@@ -12,7 +12,7 @@
   - Located at the intersection of interactive digital media, augmented reality gaming, and real-time multimedia computing.
 
 - **Project Scope:**
-  - **Within Scope:** Real-time webcam color extraction, UI for camera control, websocket-based communication between web and game, QR-based game pairing.
+  - **Within Scope:** Real-time webcam color extraction, UI for camera control, `websocket`-based communication between web and game, QR-based game pairing.
   - **Out of Scope:** Full-scale AR  integration, advanced photo-saving features, comprehensive color palette management within Unity.
 
 ## Related Works
@@ -26,9 +26,9 @@
 
 ## Technological Basis
 - **Technical Considerations:**
-  - **Frontend Technologies:** ReactJS for responsive and interactive user interfaces.
-  - **Backend Technologies:** NextJS for API handling, MongoDB for color and game-room data management.
-  - **Networking Protocol:** Transitioned from HTTP polling to websocket-based communication for enhanced real-time responsiveness and reduced latency, avoiding potential firewall issues.
+  - **Frontend Technologies:** `ReactJS` for responsive and interactive user interfaces.
+  - **Backend Technologies:** `NextJS` for API handling, `MongoDB` for color and game-room data management.
+  - **Networking Protocol:** Transitioned from HTTP polling to `websocket`-based communication for enhanced real-time responsiveness and reduced latency, avoiding potential firewall issues.
 
 - **System Architecture Diagram:**
 ```mermaid
