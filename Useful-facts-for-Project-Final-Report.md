@@ -69,3 +69,21 @@ flowchart LR
     F -- Pick to Send --> G[ Game on PC]
     G -- Apply to Solve --> H[Puzzle]
 ```
+
+---
+
+### Evaluation and Iteration
+
+#### Evaluation Approach
+The evaluation strategy for the Webcam ColorPicker project involved multiple iterative user-testing sessions combined with formative usability assessments. We adopted qualitative observation and structured feedback questionnaires to gauge user interaction, ease of use, and real-time responsiveness. Users were tasked with capturing colors from various real-world environments, and we evaluated the accuracy, efficiency, and integration of the extracted colors into the Unity3D gameplay. Quantitative metrics included the latency of color data transmission via WebSocket and accuracy of color summarization algorithms.
+
+#### Evaluation Results
+Initial evaluations revealed several usability concerns, particularly around camera compatibility across devices and latency issues arising from HTTP polling methods. Feedback indicated a need for smoother integration with gameplay mechanics and reduced latency to maintain immersion. Users also suggested improvements to the accuracy and reliability of color extraction under varying lighting conditions.
+
+#### Development Process and Iterative Cycles
+Throughout the duration of the course, our project underwent multiple iterative development cycles. In early iterations, the primary focus was establishing a basic prototype capable of extracting colors from webcam images using HTTP polling. User testing in this phase highlighted significant latency issues and frequent firewall-triggered request blocking, necessitating a design pivot towards WebSocket communication.
+
+Following this pivot, subsequent iterations improved real-time responsiveness significantly, as verified by user testing and technical benchmarks. Users reported enhanced engagement and smoother interactions post-WebSocket implementation. Another notable pivot involved refining the color summarization algorithm after initial user feedback indicated inaccuracies under certain lighting conditions. Adjustments were made using insights from Krzywinski’s color summarization methodologies to optimize color clustering and extraction accuracy.
+
+Each iterative cycle was informed by a combination of user feedback and relevant theoretical frameworks, such as Norman's principles of interaction design, guiding UX/UI improvements, and performance optimization. By systematically employing user evaluation feedback, the final design evolved to robustly meet the project's initial creative goal—integrating real-world color dynamics effectively into interactive gameplay.
+
